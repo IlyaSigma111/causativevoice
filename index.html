@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Causative Voice | have something done | 9 класс | Английский</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, 'Segoe UI', 'Roboto', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #1a4c5c 0%, #0e323f 100%);
+            min-height: 100vh;
+            padding: 2rem 1.5rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .quiz-wrapper {
+            max-width: 950px;
+            width: 100%;
+            margin: 0 auto;
+            background: rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(2px);
+            border-radius: 2.5rem;
+            padding: 1.5rem;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.4);
+        }
+
+        .quiz-card {
+            background: #fffef7;
+            border-radius: 2rem;
+            overflow: hidden;
+            box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.5);
+        }
+
+        .quiz-header {
+            background: #2b7a6e;
+            background-image: linear-gradient(135deg, #1f685e, #124e45);
+            padding: 1.2rem 2rem;
+            color: #fef0cf;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 1rem;
+            border-bottom: 4px solid #f2c94c;
+        }
+
+        .title h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: -0.2px;
+        }
+
+        .title p {
+            font-size: 0.85rem;
+            opacity: 0.92;
+            margin-top: 0.2rem;
+        }
+
+        .score-box {
+            background: #f2c94c;
+            padding: 0.3rem 1.2rem;
+            border-radius: 60px;
+            color: #2f2a1f;
+            font-weight: 800;
+            font-size: 1.2rem;
+        }
+
+        .quiz-body {
+            padding: 2rem 2rem 1.8rem;
+            min-height: 420px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .question-text {
+            font-size: 1.55rem;
+            font-weight: 600;
+            color: #2c3a2f;
+            line-height: 1.4;
+            margin-bottom: 1.8rem;
+            background: #f2efe0;
+            padding: 1rem 1.3rem;
+            border-radius: 1.5rem;
+            border-left: 8px solid #f2c94c;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .option {
+            background: white;
+            border-radius: 1.2rem;
+            border: 2px solid #e0d6ca;
+            transition: all 0.2s;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            padding: 0.8rem 1.2rem;
+            gap: 1rem;
+        }
+
+        .option.selectable:hover {
+            background: #fcf3e8;
+            border-color: #f2c94c;
+            transform: scale(0.99);
+        }
+
+        .option-letter {
+            font-weight: 800;
+            background: #ede3d7;
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 60px;
+            font-size: 1.2rem;
+            color: #2b7a6e;
+        }
+
+        .option-text {
+            font-size: 1rem;
+            font-weight: 500;
+            color: #2e3a2e;
+            flex: 1;
+        }
+
+        .paper-mode .option {
+            cursor: default;
+            background: #fefcf8;
+        }
+        .paper-mode .option:hover {
+            background: #fefcf8;
+            border-color: #e0d6ca;
+            transform: none;
+        }
+
+        .option.correct-highlight {
+            background: #d4ecd7;
+            border-color: #2e6b3e;
+        }
+        .option.wrong-highlight {
+            background: #ffe0db;
+            border-color: #bc3f2a;
+        }
+        .option.selected-highlight {
+            background: #f1e5d6;
+            border-color: #f2c94c;
+        }
+        .disabled-option {
+            pointer-events: none;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        button {
+            background: #2b7a6e;
+            border: none;
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+            padding: 0.7rem 1.8rem;
+            border-radius: 2.5rem;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        button:active {
+            transform: scale(0.96);
+        }
+        button:disabled {
+            background: #8fb7af;
+            cursor: not-allowed;
+        }
+        .btn-next {
+            background: #d99e2e;
+        }
+        .btn-restart {
+            background: #5c6e5a;
+            margin-top: 1rem;
+        }
+        .progress-info {
+            margin-top: 1rem;
+            font-size: 0.85rem;
+            color: #7a5a3e;
+            font-weight: 500;
+            text-align: center;
+            background: #f6efdf;
+            padding: 0.4rem;
+            border-radius: 30px;
+            width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .mode-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            text-align: center;
+            gap: 2rem;
+        }
+        .mode-buttons {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .mode-btn {
+            background: #2b7a6e;
+            padding: 1rem 2rem;
+            font-size: 1.3rem;
+            min-width: 200px;
+        }
+        .mode-btn.paper {
+            background: #4a6741;
+        }
+        .mode-title {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+        .mode-desc {
+            color: #5e4a34;
+            font-size: 0.9rem;
+        }
+
+        .final-list {
+            background: #faf6e8;
+            border-radius: 1.2rem;
+            padding: 1rem;
+            margin-top: 1rem;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .final-item {
+            padding: 0.6rem;
+            border-bottom: 1px solid #e0d0bc;
+        }
+        .feedback-message {
+            padding: 1rem;
+            border-radius: 1.2rem;
+            text-align: center;
+            font-weight: 600;
+        }
+        @media (max-width: 620px) {
+            .question-text { font-size: 1.2rem; }
+            .quiz-body { padding: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="quiz-wrapper" id="quizWrapper">
+    <div class="quiz-card" id="quizCard">
+        <div class="quiz-header">
+            <div class="title">
+                <h1>📚 Causative Voice · have something done</h1>
+                <p>9 класс · Каузативная форма в английском · Средний уровень</p>
+            </div>
+            <div class="score-box" id="scoreBox">
+                <span>🏆 Баллы:</span> <span id="scoreDisplay">0</span> / <span id="totalSpan">15</span>
+            </div>
+        </div>
+        <div class="quiz-body" id="quizBody">
+            <!-- динамическое содержимое -->
+        </div>
+    </div>
+</div>
+
+<script>
+    // ======================= ВОПРОСЫ: CAUSATIVE VOICE (have something done) =======================
+    const QUESTIONS = [
+        {
+            text: "I need to ______ my hair ______. It's too long.",
+            options: ["have / cut", "has / cut", "have / to cut", "had / cut"],
+            correct: 0
+        },
+        {
+            text: "She ______ her car washed yesterday.",
+            options: ["had", "have", "has", "having"],
+            correct: 0
+        },
+        {
+            text: "They are going to ______ a new kitchen ______.",
+            options: ["have / install", "has / installed", "have / installed", "had / install"],
+            correct: 2
+        },
+        {
+            text: "My sister ______ her nails done every two weeks.",
+            options: ["have", "has", "having", "to have"],
+            correct: 1
+        },
+        {
+            text: "We ______ our roof repaired last summer.",
+            options: ["have", "has", "had", "having"],
+            correct: 2
+        },
+        {
+            text: "Where can I ______ this dress ______?",
+            options: ["have / clean", "have / cleaned", "has / cleaned", "had / cleaned"],
+            correct: 1
+        },
+        {
+            text: "He doesn't like ______ his photo ______.",
+            options: ["have / take", "having / taken", "has / taken", "have / taken"],
+            correct: 1
+        },
+        {
+            text: "They ______ their house painted at the moment.",
+            options: ["are having", "have", "had", "will have"],
+            correct: 0
+        },
+        {
+            text: "I ______ my phone ______ last week because it was broken.",
+            options: ["had / repair", "had / repaired", "have / repaired", "has / repaired"],
+            correct: 1
+        },
+        {
+            text: "You should ______ your eyes ______ regularly.",
+            options: ["have / test", "have / tested", "has / tested", "had / tested"],
+            correct: 1
+        },
+        {
+            text: "We ______ a new website ______ for our company next month.",
+            options: ["will have / design", "will have / designed", "have / designed", "had / designed"],
+            correct: 1
+        },
+        {
+            text: "She likes ______ flowers ______ to her room.",
+            options: ["have / deliver", "having / delivered", "has / delivered", "have / delivered"],
+            correct: 1
+        },
+        {
+            text: "My father ______ his suit ______ for the wedding.",
+            options: ["is having / clean", "is having / cleaned", "has / clean", "have / cleaned"],
+            correct: 1
+        },
+        {
+            text: "We ______ our windows ______ before winter.",
+            options: ["must have / replace", "must have / replaced", "must has / replaced", "have / replace"],
+            correct: 1
+        },
+        {
+            text: "I ______ my bike ______ yesterday. Now it works perfectly.",
+            options: ["had / fix", "had / fixed", "have / fixed", "has / fixed"],
+            correct: 1
+        }
+    ];
+
+    const TOTAL = QUESTIONS.length;
+    let mode = null;
+    let currentIndex = 0;
+    let userAnswers = new Array(TOTAL).fill(null);
+    let answerStatus = new Array(TOTAL).fill(false);
+    let quizCompleted = false;
+    let paperFinished = false;
+
+    const quizBodyDiv = document.getElementById("quizBody");
+    const scoreSpan = document.getElementById("scoreDisplay");
+    const totalSpan = document.getElementById("totalSpan");
+    totalSpan.innerText = TOTAL;
+
+    function updateScoreUI() {
+        if (mode !== 'screen') return;
+        let correctCount = answerStatus.filter(v => v === true).length;
+        scoreSpan.innerText = correctCount;
+    }
+
+    function evaluateQuestion(idx) {
+        const selected = userAnswers[idx];
+        if (selected === null) {
+            answerStatus[idx] = false;
+            return false;
+        }
+        const isCorrect = (selected === QUESTIONS[idx].correct);
+        answerStatus[idx] = isCorrect;
+        return isCorrect;
+    }
+
+    // ============================ РЕЖИМ "НА ЭКРАНЕ" ============================
+    function onSelectOption_Screen(qIndex, optIndex) {
+        if (quizCompleted) return;
+        if (userAnswers[qIndex] === optIndex) return;
+        userAnswers[qIndex] = optIndex;
+        evaluateQuestion(qIndex);
+        updateScoreUI();
+        renderScreenQuestion();
+    }
+
+    function renderScreenQuestion() {
+        const q = QUESTIONS[currentIndex];
+        const selectedIdx = userAnswers[currentIndex];
+        const isFinished = quizCompleted;
+
+        let optionsHtml = '';
+        const letters = ['А', 'Б', 'В', 'Г'];
+
+        q.options.forEach((opt, idx) => {
+            let additionalClasses = '';
+            if (isFinished) {
+                const isCorrectAnswer = (idx === q.correct);
+                if (isCorrectAnswer) additionalClasses = 'correct-highlight';
+                if (selectedIdx === idx && selectedIdx !== null && selectedIdx !== q.correct) {
+                    additionalClasses = 'wrong-highlight';
+                }
+                if (isCorrectAnswer && selectedIdx === null) additionalClasses = 'correct-highlight';
+                additionalClasses += ' disabled-option';
+            } else {
+                if (selectedIdx === idx) additionalClasses = 'selected-highlight';
+            }
+            optionsHtml += `
+                <div class="option ${additionalClasses} selectable" data-opt-index="${idx}">
+                    <div class="option-letter">${letters[idx]}</div>
+                    <div class="option-text">${escapeHtml(opt)}</div>
+                </div>
+            `;
+        });
+
+        const answeredCount = userAnswers.filter(a => a !== null).length;
+        const progressPercent = Math.round((answeredCount / TOTAL) * 100);
+
+        if (isFinished) {
+            const correctTotal = answerStatus.filter(v => v === true).length;
+            const percentage = Math.round((correctTotal / TOTAL) * 100);
+            let gradeMsg = '';
+            if (percentage >= 85) gradeMsg = '🎉 Excellent! You\'ve mastered the Causative Voice!';
+            else if (percentage >= 65) gradeMsg = '👍 Good job! Review the structure "have + object + past participle".';
+            else gradeMsg = '📚 Try again! Remember: have/has/had + something + past participle (V3/ed).';
+
+            let finalHtml = `
+                <div class="question-text">📊 RESULT: Causative Voice (have something done)</div>
+                <div class="options-list">${optionsHtml}</div>
+                <div class="final-area">
+                    <div class="feedback-message" style="background:#d4ecd7;">✅ Correct answers: ${correctTotal} out of ${TOTAL} (${percentage}%)<br>${gradeMsg}</div>
+                    <button class="btn-restart" id="restartScreenBtn">🔄 Try again</button>
+                </div>
+                <div class="progress-info">Green = correct answer, red = your mistake.</div>
+            `;
+            quizBodyDiv.innerHTML = finalHtml;
+            document.getElementById("restartScreenBtn")?.addEventListener("click", () => startScreenMode());
+            return;
+        }
+
+        const normalHtml = `
+            <div class="question-text">
+                ${currentIndex + 1}. ${escapeHtml(q.text)}
+            </div>
+            <div class="options-list" id="optionsContainer">
+                ${optionsHtml}
+            </div>
+            <div class="nav-buttons">
+                <button id="prevBtn" ${currentIndex === 0 ? 'disabled' : ''}>◀ Back</button>
+                <button id="nextBtn" class="btn-next">${currentIndex === TOTAL - 1 ? '🏁 Finish' : 'Next →'}</button>
+            </div>
+            <div class="progress-info">
+                📍 Question ${currentIndex+1} of ${TOTAL} | Answered: ${answeredCount}/${TOTAL} (${progressPercent}%)
+            </div>
+        `;
+        quizBodyDiv.innerHTML = normalHtml;
+
+        document.querySelectorAll('.option.selectable').forEach(optDiv => {
+            const optIndex = parseInt(optDiv.dataset.optIndex);
+            optDiv.addEventListener('click', () => {
+                if (!quizCompleted) onSelectOption_Screen(currentIndex, optIndex);
+            });
+        });
+
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        if (prevBtn) prevBtn.addEventListener('click', () => {
+            if (!quizCompleted && currentIndex > 0) {
+                currentIndex--;
+                renderScreenQuestion();
+            }
+        });
+        if (nextBtn) nextBtn.addEventListener('click', () => {
+            if (quizCompleted) return;
+            if (currentIndex === TOTAL - 1) {
+                finishScreenQuiz();
+            } else {
+                currentIndex++;
+                renderScreenQuestion();
+            }
+        });
+    }
+
+    function finishScreenQuiz() {
+        if (quizCompleted) return;
+        for (let i = 0; i < TOTAL; i++) {
+            if (userAnswers[i] !== null) evaluateQuestion(i);
+            else answerStatus[i] = false;
+        }
+        updateScoreUI();
+        quizCompleted = true;
+        renderScreenQuestion();
+    }
+
+    function startScreenMode() {
+        mode = 'screen';
+        quizCompleted = false;
+        currentIndex = 0;
+        userAnswers = new Array(TOTAL).fill(null);
+        answerStatus = new Array(TOTAL).fill(false);
+        updateScoreUI();
+        renderScreenQuestion();
+    }
+
+    // ============================ РЕЖИМ "НА ЛИСТОЧКЕ" ============================
+    let paperCurrentIndex = 0;
+
+    function renderPaperQuestion() {
+        if (paperFinished) {
+            let listHtml = `<div class="question-text">📝 Questions for self-check (on paper)</div>`;
+            listHtml += `<div class="final-list">`;
+            QUESTIONS.forEach((q, idx) => {
+                const letters = ['А', 'Б', 'В', 'Г'];
+                const optionsStr = q.options.map((opt, i) => `${letters[i]}) ${escapeHtml(opt)}`).join(' · ');
+                listHtml += `
+                    <div class="final-item">
+                        <strong>${idx+1}. ${escapeHtml(q.text)}</strong><br>
+                        <span style="color:#7a5a3e; font-size:0.9rem;">${optionsStr}</span>
+                    </div>
+                `;
+            });
+            listHtml += `</div><div class="nav-buttons"><button id="restartPaperBtn" class="btn-restart">🔄 Choose mode again</button></div>`;
+            quizBodyDiv.innerHTML = listHtml;
+            document.getElementById("restartPaperBtn")?.addEventListener("click", () => showModeSelection());
+            return;
+        }
+
+        const q = QUESTIONS[paperCurrentIndex];
+        const letters = ['А', 'Б', 'В', 'Г'];
+        let optionsHtml = '';
+        q.options.forEach((opt, idx) => {
+            optionsHtml += `
+                <div class="option" style="cursor: default;">
+                    <div class="option-letter">${letters[idx]}</div>
+                    <div class="option-text">${escapeHtml(opt)}</div>
+                </div>
+            `;
+        });
+
+        const isLast = (paperCurrentIndex === TOTAL - 1);
+        const html = `
+            <div class="question-text">
+                ${paperCurrentIndex + 1}. ${escapeHtml(q.text)}
+            </div>
+            <div class="options-list">
+                ${optionsHtml}
+            </div>
+            <div class="nav-buttons">
+                <button id="paperPrevBtn" ${paperCurrentIndex === 0 ? 'disabled' : ''}>◀ Back</button>
+                <button id="paperNextBtn" class="btn-next">${isLast ? '🏁 Finish' : 'Next →'}</button>
+            </div>
+            <div class="progress-info">
+                📍 Question ${paperCurrentIndex+1} of ${TOTAL} · Write your answer on paper
+            </div>
+        `;
+        quizBodyDiv.innerHTML = html;
+
+        const prevBtn = document.getElementById('paperPrevBtn');
+        const nextBtn = document.getElementById('paperNextBtn');
+        if (prevBtn) {
+            prevBtn.addEventListener('click', () => {
+                if (paperCurrentIndex > 0) {
+                    paperCurrentIndex--;
+                    renderPaperQuestion();
+                }
+            });
+        }
+        if (nextBtn) {
+            nextBtn.addEventListener('click', () => {
+                if (isLast) {
+                    paperFinished = true;
+                    renderPaperQuestion();
+                } else {
+                    paperCurrentIndex++;
+                    renderPaperQuestion();
+                }
+            });
+        }
+    }
+
+    function startPaperMode() {
+        mode = 'paper';
+        paperCurrentIndex = 0;
+        paperFinished = false;
+        renderPaperQuestion();
+    }
+
+    // ============================ ЭКРАН ВЫБОРА РЕЖИМА ============================
+    function showModeSelection() {
+        mode = null;
+        const modeHtml = `
+            <div class="mode-screen">
+                <div>
+                    <div class="mode-title">📖 How would you like to answer?</div>
+                    <div class="mode-desc">Topic: Causative Voice (have something done) · 15 questions · 9th grade</div>
+                </div>
+                <div class="mode-buttons">
+                    <button class="mode-btn" id="screenModeBtn">🖥️ On screen<br><small>choose answer, get score, see corrections</small></button>
+                    <button class="mode-btn paper" id="paperModeBtn">📄 On paper<br><small>questions only, write answers separately</small></button>
+                </div>
+                <div class="mode-desc" style="margin-top: 1rem;">✔️ In "On paper" mode you just read questions and options — no clicking on answers. At the end you'll see the full list of questions.</div>
+            </div>
+        `;
+        quizBodyDiv.innerHTML = modeHtml;
+        document.getElementById("screenModeBtn")?.addEventListener("click", startScreenMode);
+        document.getElementById("paperModeBtn")?.addEventListener("click", startPaperMode);
+        scoreSpan.innerText = "0";
+    }
+
+    function escapeHtml(str) {
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    showModeSelection();
+</script>
+</body>
+</html>
